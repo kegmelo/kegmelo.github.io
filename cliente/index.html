@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Área do Cliente · KEG Melo Imóveis</title>
+<meta name="description" content="Área do cliente KEG Melo: seus imóveis, contratos, documentos, pagamentos e etapas da compra.">
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0B2148;--navy2:#081330;--gold:#C08A1E;--gold2:#D9B465;--bg:#f4f1ea;--card:#fff;--ink:#14213d;--mut:#5b657d;--ok:#177245;--warn:#b3261e;--line:#e3ddcf}
+*{box-sizing:border-box}body{margin:0;font-family:Montserrat,system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+a{color:var(--navy)}button{font:inherit;cursor:pointer}
+.top{background:linear-gradient(135deg,var(--navy2),var(--navy));color:#fff;padding:26px 16px 30px;text-align:center;border-bottom:4px solid var(--gold)}
+.top .brand{font-family:"Playfair Display",serif;font-size:34px;font-weight:700;letter-spacing:.5px}
+.top .brand i{color:var(--gold2);font-style:normal}
+.top .slogan{color:#e2bd68;font-size:14px;margin-top:6px}
+.top .meta{color:#c7cfe2;font-size:12.5px;margin-top:10px}
+.wrap{max-width:880px;margin:0 auto;padding:20px 16px 48px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:0 6px 24px rgba(11,33,72,.08);margin-bottom:18px}
+.login{width:100%;max-width:440px;margin:-14px auto 0;position:relative}html,body{overflow-x:hidden}.card,.item{min-width:0}
+h1{font-size:22px;margin:0 0 6px}h2{font-size:18px;margin:0 0 14px;color:var(--navy)}
+.sub{color:var(--mut);font-size:14px;margin:0 0 18px}
+.btn{display:block;width:100%;border:0;border-radius:999px;padding:13px 18px;font-weight:700;font-size:15px;text-align:center;text-decoration:none}
+.btn.gold{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#14213d}
+.btn.navy{background:var(--navy);color:#fff}
+.btn.ghost{background:#fff;border:1.5px solid var(--line);color:var(--ink)}
+.btn.wa{background:#1faa55;color:#fff}
+.btn:disabled{opacity:.55;cursor:wait}
+label{display:block;font-size:13px;font-weight:600;margin:14px 0 6px}
+input{width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;font:inherit;font-size:15px;background:#fff}
+.ou{display:flex;align-items:center;gap:12px;color:var(--mut);font-size:12px;margin:18px 0}
+.ou:before,.ou:after{content:"";flex:1;height:1px;background:var(--line)}
+.link{background:none;border:0;color:var(--navy);font-weight:600;font-size:13.5px;padding:6px 0;text-decoration:underline}
+.msg{border-radius:10px;padding:12px 14px;font-size:14px;margin-top:14px;display:none}
+.msg.err{display:block;background:#fdeceb;color:var(--warn);border:1px solid #f3c2bf}
+.msg.ok{display:block;background:#e7f4ec;color:var(--ok);border:1px solid #bfe3cd}
+.hide{display:none!important}
+.head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.head .ola{font-size:20px;font-weight:800;color:var(--navy)}
+.head .tipo{color:var(--mut);font-size:13px}
+.sair{width:auto;padding:9px 18px;font-size:13.5px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.item{border:1px solid var(--line);border-radius:14px;padding:16px;background:#fffdf8}
+.item h3{margin:0 0 8px;font-size:16px;color:var(--navy)}
+.item p{margin:4px 0;font-size:13.5px;color:#333d57}
+.item .rot{color:var(--mut);font-weight:600}
+.badge{display:inline-block;border-radius:999px;padding:3px 10px;font-size:11.5px;font-weight:700}
+.badge.pago{background:#e7f4ec;color:var(--ok)}.badge.aberto{background:#fdeceb;color:var(--warn)}
+.badge.info{background:#eef1f8;color:var(--navy)}
+.vazio{color:var(--mut);font-size:14px}
+.etapas{list-style:none;margin:0;padding:0}
+.etapas li{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line)}
+.etapas li:last-child{border-bottom:0}
+.etapas .dot{flex:0 0 26px;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:800;background:#eef1f8;color:var(--mut)}
+.etapas li.concluida .dot{background:var(--ok);color:#fff}
+.etapas li.atual .dot{background:var(--gold);color:#fff}
+.etapas b{display:block;font-size:14.5px}.etapas span{font-size:12.5px;color:var(--mut)}
+.foot{text-align:center;color:var(--mut);font-size:12.5px;padding:8px 16px 30px}
+@media(max-width:560px){.top .brand{font-size:28px}.card{padding:18px}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand">KEG <i>Melo</i></div>
+  <div class="slogan">Transformando sonhos em lares e conquistas em histórias para toda a vida</div>
+  <div class="meta">Kelly Melo · Corretora de Imóveis · CRECI 261224 · WhatsApp (11) 95398-7241</div>
+</header>
+
+<main class="wrap">
+
+  <!-- LOGIN -->
+  <section id="viewLogin" class="card login">
+    <h1>Área do Cliente</h1>
+    <p class="sub">Entre para ver seus imóveis, contratos, documentos e pagamentos. O acesso é liberado pela KEG Melo para proprietários, inquilinos e compradores.</p>
+    <button class="btn ghost" id="btnGoogle" type="button">Entrar com Google</button>
+    <div class="ou">ou com e-mail e senha</div>
+    <form id="formLogin">
+      <label for="email">E-mail</label>
+      <input id="email" type="email" autocomplete="email" required placeholder="seu@email.com">
+      <label for="senha">Senha</label>
+      <input id="senha" type="password" autocomplete="current-password" required placeholder="Sua senha">
+      <div style="height:16px"></div>
+      <button class="btn gold" id="btnEntrar" type="submit">Entrar</button>
+    </form>
+    <button class="link" id="btnEsqueci" type="button">Esqueci minha senha</button><br>
+    <button class="link" id="btnCriar" type="button">Primeiro acesso? Criar minha conta com e-mail e senha</button>
+    <div class="msg" id="loginMsg" role="alert"></div>
+  </section>
+
+  <!-- CONFIRMAR E-MAIL -->
+  <section id="viewVerificar" class="card login hide">
+    <h1>Confirme seu e-mail</h1>
+    <p class="sub" style="font-size:15px;color:var(--ink)">Confirme seu e-mail pelo link que enviamos e entre de novo</p>
+    <button class="btn gold" id="btnReenviar" type="button">Reenviar e-mail de confirmação</button>
+    <div style="height:10px"></div>
+    <button class="btn ghost" id="btnSairVerif" type="button">Sair e tentar outra conta</button>
+    <div class="msg" id="verifMsg" role="alert"></div>
+  </section>
+
+  <!-- SEM ACESSO -->
+  <section id="viewSemAcesso" class="card login hide">
+    <h1>Quase lá</h1>
+    <p class="sub" style="font-size:15px;color:var(--ink)">Seu acesso ainda não foi liberado. Fale com a KEG Melo no WhatsApp.</p>
+    <a class="btn wa" href="https://wa.me/5511953987241?text=Ol%C3%A1!%20Quero%20liberar%20meu%20acesso%20%C3%A0%20%C3%81rea%20do%20Cliente%20da%20KEG%20Melo." target="_blank" rel="noopener">Falar no WhatsApp</a>
+    <div style="height:10px"></div>
+    <button class="btn ghost" id="btnSair1" type="button">Sair e tentar outra conta</button>
+  </section>
+
+  <!-- PAINEL DO CLIENTE -->
+  <section id="viewPainel" class="hide">
+    <div class="head">
+      <div><div class="ola" id="olaNome">Olá!</div><div class="tipo" id="olaTipo"></div></div>
+      <button class="btn ghost sair" id="btnSair2" type="button">Sair</button>
+    </div>
+    <div id="painelConteudo"></div>
+  </section>
+</main>
+
+<footer class="foot">KEG Melo Negócios Imobiliários · CRECI 261224 · <a href="/">Voltar ao site</a></footer>
+
+<script type="module">
+
+const firebaseConfig = {
+  apiKey: "AIzaSyAxS8gg9aUgTRJ5oi_awFUyWa0klkECwj8",
+  authDomain: "keg-melo-clientes.firebaseapp.com",
+  projectId: "keg-melo-clientes",
+  storageBucket: "keg-melo-clientes.firebasestorage.app",
+  messagingSenderId: "303460149142",
+  appId: "1:303460149142:web:7aab48ff69eb4e2cbf1fb7"
+};
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const moeda = v => (v == null || v === "") ? "—" : Number(v).toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+const dataBR = v => { if(!v) return "—"; const [a,m,d] = String(v).slice(0,10).split("-"); return d ? `${d}/${m}/${a}` : esc(v); };
+const TIPOS = { proprietario:"Proprietário", inquilino:"Inquilino", comprador:"Comprador" };
+const ETAPAS = [["proposta","Proposta"],["documentacao","Documentação"],["financiamento","Financiamento"],["escritura","Escritura"],["chaves","Entrega das chaves"]];
+
+function mostrar(view){
+  for (const id of ["viewLogin","viewVerificar","viewSemAcesso","viewPainel"]) $("#"+id).classList.toggle("hide", id !== view);
+}
+function loginMsg(texto, ok=false){
+  const el = $("#loginMsg"); el.textContent = texto; el.className = "msg " + (ok ? "ok" : "err");
+}
+function erroAuth(e){
+  const mapa = {
+    "auth/invalid-credential":"E-mail ou senha incorretos. Confira e tente de novo.",
+    "auth/user-not-found":"Não encontramos uma conta com esse e-mail.",
+    "auth/wrong-password":"Senha incorreta. Tente de novo ou use “Esqueci minha senha”.",
+    "auth/invalid-email":"Digite um e-mail válido.",
+    "auth/too-many-requests":"Muitas tentativas. Aguarde alguns minutos e tente de novo.",
+    "auth/popup-closed-by-user":"A janela do Google foi fechada antes de concluir.",
+    "auth/network-request-failed":"Sem conexão. Verifique sua internet e tente de novo."
+  };
+  return mapa[e?.code] || "Não foi possível entrar agora. Tente de novo em instantes.";
+}
+
+/* ---------- renderização do painel (usada no real e na demonstração) ---------- */
+function cardImovel(im){
+  const linhas = [];
+  if (im.endereco) linhas.push(`<p><span class="rot">Endereço:</span> ${esc(im.endereco)}</p>`);
+  if (im.modalidade === "aluguel"){
+    if (im.contrato) linhas.push(`<p><span class="rot">Contrato:</span> ${esc(im.contrato)}</p>`);
+    linhas.push(`<p><span class="rot">Período:</span> ${dataBR(im.inicio)} até ${dataBR(im.fim)}</p>`);
+    linhas.push(`<p><span class="rot">Aluguel:</span> ${moeda(im.valorAluguel)}${im.vencimentoDia ? ` · vence dia ${esc(im.vencimentoDia)}` : ""}</p>`);
+  } else {
+    if (im.situacao) linhas.push(`<p><span class="rot">Situação:</span> ${esc(im.situacao)}</p>`);
+    if (im.visitas) linhas.push(`<p><span class="rot">Visitas:</span> ${esc(im.visitas)}</p>`);
+    if (im.propostas) linhas.push(`<p><span class="rot">Propostas:</span> ${esc(im.propostas)}</p>`);
+    if (im.linkAnuncio) linhas.push(`<p><a href="${esc(im.linkAnuncio)}" target="_blank" rel="noopener">Ver anúncio</a></p>`);
+  }
+  return `<div class="item"><h3>${esc(im.titulo || "Imóvel")}</h3>${linhas.join("")}</div>`;
+}
+function secao(titulo, itensHtml, vazio){
+  return `<section class="card"><h2>${titulo}</h2>${itensHtml ? `<div class="grid">${itensHtml}</div>` : `<p class="vazio">${vazio}</p>`}</section>`;
+}
+function renderPainel(cliente, imoveis, pagamentos, documentos){
+  $("#olaNome").textContent = `Olá, ${cliente.nome || ""}!`;
+  $("#olaTipo").textContent = TIPOS[cliente.tipo] || "";
+  const alugados = imoveis.filter(i => i.modalidade === "aluguel");
+  const venda = imoveis.filter(i => i.modalidade !== "aluguel");
+  let html = "";
+  if (cliente.tipo === "comprador"){
+    const et = cliente.etapas || {};
+    const lis = ETAPAS.map(([k,rot],idx) => {
+      const st = et[k] || "pendente";
+      const simbolo = st === "concluida" ? "✓" : (idx + 1);
+      const rotulo = st === "concluida" ? "Concluída" : st === "atual" ? "Em andamento" : "Aguardando";
+      return `<li class="${st}"><div class="dot">${simbolo}</div><div><b>${rot}</b><span>${rotulo}</span></div></li>`;
+    }).join("");
+    html += `<section class="card"><h2>Etapas da sua compra</h2><ul class="etapas">${lis}</ul>${et.obs ? `<p class="sub" style="margin-top:12px">${esc(et.obs)}</p>` : ""}</section>`;
+  }
+  if (alugados.length || cliente.tipo !== "comprador")
+    html += secao(cliente.tipo === "inquilino" ? "Seu imóvel alugado" : "Imóveis alugados",
+      alugados.map(cardImovel).join(""), "Nenhum imóvel alugado vinculado ao seu acesso ainda.");
+  if (venda.length || cliente.tipo === "proprietario")
+    html += secao("Imóveis à venda", venda.map(cardImovel).join(""), "Nenhum imóvel à venda vinculado ao seu acesso ainda.");
+  const pags = pagamentos.map(p => `<div class="item"><h3>${esc(p.descricao || (p.tipo === "repasse" ? "Repasse" : "Aluguel"))}</h3>
+    <p><span class="rot">Valor:</span> ${moeda(p.valor)}</p>
+    <p><span class="rot">Vencimento:</span> ${dataBR(p.vencimento)}</p>
+    ${p.imovelTitulo ? `<p><span class="rot">Imóvel:</span> ${esc(p.imovelTitulo)}</p>` : ""}
+    <p><span class="badge ${p.status === "pago" ? "pago" : "aberto"}">${p.status === "pago" ? "Pago" : "Em aberto"}</span></p></div>`).join("");
+  html += secao(cliente.tipo === "proprietario" ? "Pagamentos e repasses" : "Pagamentos", pags,
+    "Nenhum pagamento lançado ainda.");
+  const docs = documentos.map(d => `<div class="item"><h3>${esc(d.titulo || "Documento")}</h3>
+    ${d.categoria ? `<p><span class="badge info">${esc(d.categoria)}</span></p>` : ""}
+    <p><a href="${esc(d.link)}" target="_blank" rel="noopener">Abrir / baixar documento</a></p></div>`).join("");
+  html += secao("Documentos e contratos", docs, "Nenhum documento disponível ainda.");
+  html += `<section class="card"><h2>Precisa de ajuda?</h2><p class="sub">Fale com a KEG Melo pelo WhatsApp (11) 95398-7241.</p>
+    <a class="btn wa" href="https://wa.me/5511953987241" target="_blank" rel="noopener">Falar no WhatsApp</a></section>`;
+  $("#painelConteudo").innerHTML = html;
+  mostrar("viewPainel");
+}
+
+
+  /* ---------- Firebase real (carrega do CDN oficial) ---------- */
+  const { initializeApp } = await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js");
+  const { getAuth, GoogleAuthProvider, signInWithPopup, signInWithEmailAndPassword, createUserWithEmailAndPassword, sendEmailVerification, sendPasswordResetEmail, signOut, onAuthStateChanged } =
+    await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js");
+  const { getFirestore, doc, getDoc, setDoc, collection, query, where, getDocs } =
+    await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js");
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const db = getFirestore(app);
+
+  $("#btnGoogle").addEventListener("click", async () => {
+    try { await signInWithPopup(auth, new GoogleAuthProvider()); }
+    catch(e){ loginMsg(erroAuth(e)); }
+  });
+  $("#formLogin").addEventListener("submit", async ev => {
+    ev.preventDefault();
+    $("#btnEntrar").disabled = true;
+    try { await signInWithEmailAndPassword(auth, $("#email").value.trim(), $("#senha").value); }
+    catch(e){ loginMsg(erroAuth(e)); }
+    finally { $("#btnEntrar").disabled = false; }
+  });
+  $("#btnEsqueci").addEventListener("click", async () => {
+    const email = $("#email").value.trim();
+    if (!email){ loginMsg("Digite seu e-mail no campo acima e toque em “Esqueci minha senha”."); return; }
+    try {
+      await sendPasswordResetEmail(auth, email);
+      loginMsg("Enviamos um link para redefinir sua senha para " + email + ". Confira sua caixa de entrada e o spam.", true);
+    } catch(e){ loginMsg(erroAuth(e)); }
+  });
+  $("#btnCriar").addEventListener("click", async () => {
+    const email = $("#email").value.trim(), senha = $("#senha").value;
+    if (!email || senha.length < 6){ loginMsg("Preencha e-mail e uma senha de pelo menos 6 caracteres para criar sua conta."); return; }
+    try {
+      const cred = await createUserWithEmailAndPassword(auth, email, senha);
+      // Segurança: a conta só libera convite/dados depois de confirmar
+      // o e-mail pelo link (as regras do Firestore exigem e-mail verificado).
+      await sendEmailVerification(cred.user);
+      await signOut(auth);
+      mostrar("viewLogin");
+      loginMsg("Confirme seu e-mail pelo link que enviamos e entre de novo", true);
+    } catch(e){ loginMsg(e?.code === "auth/email-already-in-use"
+      ? "Este e-mail já tem conta. Use o botão Entrar (ou “Esqueci minha senha”)." : erroAuth(e)); }
+  });
+  $("#btnReenviar").addEventListener("click", async () => {
+    const el = $("#verifMsg");
+    try {
+      if (!auth.currentUser) throw new Error("sem-usuario");
+      await sendEmailVerification(auth.currentUser);
+      el.textContent = "Enviamos um novo link de confirmação para " + (auth.currentUser.email || "seu e-mail") + ". Confira sua caixa de entrada e o spam.";
+      el.className = "msg ok";
+    } catch(e){
+      el.textContent = e?.code === "auth/too-many-requests"
+        ? "Muitos envios seguidos. Aguarde alguns minutos e tente de novo."
+        : "Não foi possível reenviar agora. Tente de novo em instantes.";
+      el.className = "msg err";
+    }
+  });
+  const sair = () => signOut(auth);
+  $("#btnSair1").addEventListener("click", sair);
+  $("#btnSair2").addEventListener("click", sair);
+  $("#btnSairVerif").addEventListener("click", sair);
+
+  async function carregarCliente(user){
+    const refCliente = doc(db, "clientes", user.uid);
+    let snap = await getDoc(refCliente);
+    if (!snap.exists()){
+      // primeiro acesso: a Kelly cadastrou o e-mail em "convites"; o cliente reivindica o acesso
+      const email = (user.email || "").toLowerCase();
+      const convite = email ? await getDoc(doc(db, "convites", email)) : null;
+      if (!convite || !convite.exists() || convite.data().ativo === false) return null;
+      const c = convite.data();
+      await setDoc(refCliente, { email, nome: c.nome || user.displayName || "", tipo: c.tipo, ativo: true, criadoEm: new Date().toISOString() });
+      snap = await getDoc(refCliente);
+    }
+    const cliente = snap.data();
+    if (cliente.ativo === false) return null;
+    const [imSnap, pgSnap, dcSnap] = await Promise.all([
+      getDocs(query(collection(db, "imoveis"), where("uids", "array-contains", user.uid))),
+      getDocs(query(collection(db, "pagamentos"), where("uid", "==", user.uid))),
+      getDocs(query(collection(db, "documentos"), where("uid", "==", user.uid)))
+    ]);
+    const lista = s => s.docs.map(d => ({ id: d.id, ...d.data() }));
+    const pagamentos = lista(pgSnap).sort((a,b) => String(b.vencimento).localeCompare(String(a.vencimento)));
+    renderPainel(cliente, lista(imSnap), pagamentos, lista(dcSnap));
+    return cliente;
+  }
+
+  onAuthStateChanged(auth, async user => {
+    if (!user){ mostrar("viewLogin"); return; }
+    // E-mail ainda não confirmado (conta e-mail/senha): não carrega
+    // convite nem dados — as regras do Firestore também bloqueiam.
+    // Google já entra com e-mail verificado e passa direto.
+    if (!user.emailVerified){ mostrar("viewVerificar"); return; }
+    try {
+      const cliente = await carregarCliente(user);
+      if (!cliente) mostrar("viewSemAcesso");
+    } catch(e){
+      console.error(e);
+      mostrar("viewSemAcesso");
+    }
+  });
+</script>
+</body>
+</html>

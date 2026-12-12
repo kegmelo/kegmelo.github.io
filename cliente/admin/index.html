@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Painel da Kelly · Área do Cliente KEG Melo</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0B2148;--navy2:#081330;--gold:#C08A1E;--gold2:#D9B465;--bg:#f4f1ea;--ink:#14213d;--mut:#5b657d;--ok:#177245;--warn:#b3261e;--line:#e3ddcf}
+*{box-sizing:border-box}body{margin:0;font-family:Montserrat,system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+a{color:var(--navy)}button{font:inherit;cursor:pointer}
+.top{background:linear-gradient(135deg,var(--navy2),var(--navy));color:#fff;padding:22px 16px;text-align:center;border-bottom:4px solid var(--gold)}
+.top .brand{font-family:"Playfair Display",serif;font-size:28px;font-weight:700}.top .brand i{color:var(--gold2);font-style:normal}
+.top .meta{color:#c7cfe2;font-size:12.5px;margin-top:6px}
+.wrap{max-width:920px;margin:0 auto;padding:20px 16px 48px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:0 6px 24px rgba(11,33,72,.08);margin-bottom:18px}
+.login{width:100%;max-width:440px;margin:0 auto}html,body{overflow-x:hidden}.card{min-width:0}
+h1{font-size:21px;margin:0 0 6px}h2{font-size:17px;margin:0 0 6px;color:var(--navy)}
+.sub{color:var(--mut);font-size:13.5px;margin:0 0 16px}
+.btn{display:inline-block;border:0;border-radius:999px;padding:11px 20px;font-weight:700;font-size:14px;text-align:center;text-decoration:none}
+.btn.full{display:block;width:100%}
+.btn.gold{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#14213d}
+.btn.ghost{background:#fff;border:1.5px solid var(--line);color:var(--ink)}
+.btn.wa{background:#1faa55;color:#fff}
+.btn.mini{padding:6px 12px;font-size:12px}
+.btn.perigo{background:#fdeceb;color:var(--warn);border:1px solid #f3c2bf}
+label{display:block;font-size:12.5px;font-weight:600;margin:12px 0 5px}
+input,select,textarea{width:100%;padding:11px 13px;border:1.5px solid var(--line);border-radius:10px;font:inherit;font-size:14.5px;background:#fff}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+@media(max-width:600px){.grid2{grid-template-columns:1fr}}
+.ou{display:flex;align-items:center;gap:12px;color:var(--mut);font-size:12px;margin:16px 0}
+.ou:before,.ou:after{content:"";flex:1;height:1px;background:var(--line)}
+.msg{border-radius:10px;padding:11px 14px;font-size:13.5px;margin-top:14px;display:none}
+.msg.err{display:block;background:#fdeceb;color:var(--warn);border:1px solid #f3c2bf}
+.msg.ok{display:block;background:#e7f4ec;color:var(--ok);border:1px solid #bfe3cd}
+.hide{display:none!important}
+.head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.head .ola{font-size:19px;font-weight:800;color:var(--navy)}
+.lista{margin-top:16px;border-top:1px solid var(--line)}
+.linha{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-size:13.5px;flex-wrap:wrap}
+.linha b{color:var(--navy)}.linha .det{color:var(--mut)}
+.badge{display:inline-block;border-radius:999px;padding:2px 9px;font-size:11px;font-weight:700;background:#eef1f8;color:var(--navy)}
+.badge.pago{background:#e7f4ec;color:var(--ok)}.badge.aberto{background:#fdeceb;color:var(--warn)}
+.checks label{display:flex;gap:8px;align-items:center;font-weight:500;margin:6px 0}
+.checks input{width:auto}
+.foot{text-align:center;color:var(--mut);font-size:12.5px;padding-bottom:30px}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand">KEG <i>Melo</i></div>
+  <div class="meta">Painel da Kelly · Área do Cliente · CRECI 261224</div>
+</header>
+
+<main class="wrap">
+
+  <section id="viewLogin" class="card login">
+    <h1>Entrar no painel</h1>
+    <p class="sub">Somente administradores da KEG Melo.</p>
+    <button class="btn ghost full" id="btnGoogle" type="button">Entrar com Google</button>
+    <div class="ou">ou com e-mail e senha</div>
+    <form id="formLogin">
+      <label for="email">E-mail</label>
+      <input id="email" type="email" autocomplete="email" required>
+      <label for="senha">Senha</label>
+      <input id="senha" type="password" autocomplete="current-password" required>
+      <div style="height:14px"></div>
+      <button class="btn gold full" type="submit">Entrar</button>
+    </form>
+    <div class="msg" id="loginMsg" role="alert"></div>
+  </section>
+
+  <section id="viewSemAcesso" class="card login hide">
+    <h1>Sem acesso de administrador</h1>
+    <p class="sub" id="semAcessoTexto">Esta conta não está na lista de administradores. Se você é a Kelly, confira se entrou com o e-mail certo.</p>
+    <button class="btn ghost full" id="btnSair1" type="button">Sair e tentar outra conta</button>
+  </section>
+
+  <section id="viewPainel" class="hide">
+    <div class="head">
+      <div class="ola">Painel da Área do Cliente</div>
+      <button class="btn ghost" id="btnSair2" type="button">Sair</button>
+    </div>
+    <div class="msg" id="painelMsg" role="alert"></div>
+
+    <!-- CLIENTES -->
+    <section class="card">
+      <h2>1. Cadastrar cliente (liberar acesso)</h2>
+      <p class="sub">Cadastre o e-mail do cliente. Depois ele entra em <b>kegmeloimoveis.com.br/cliente</b>: com Google é só entrar; com e-mail e senha ele cria a conta em "Primeiro acesso? Criar minha conta" e confirma o e-mail pelo link enviado — só então o acesso libera.</p>
+      <form id="formCliente">
+        <div class="grid2">
+          <div><label>Nome do cliente</label><input name="nome" required placeholder="Ex.: Maria Silva"></div>
+          <div><label>E-mail do cliente</label><input name="email" type="email" required placeholder="cliente@email.com"></div>
+          <div><label>Tipo</label><select name="tipo">
+            <option value="proprietario">Proprietário</option>
+            <option value="inquilino">Inquilino</option>
+            <option value="comprador">Comprador</option>
+          </select></div>
+        </div>
+        <div style="height:14px"></div>
+        <button class="btn gold" type="submit">Liberar acesso</button>
+      </form>
+      <div class="lista" id="listaClientes"></div>
+    </section>
+
+    <!-- IMÓVEIS -->
+    <section class="card">
+      <h2>2. Imóvel do cliente</h2>
+      <p class="sub">Marque quais clientes podem ver este imóvel (ex.: proprietário e inquilino do mesmo imóvel).</p>
+      <p class="sub">⚠️ Não coloque CPF, telefone nem valor de repasse no imóvel — quem vê o imóvel vê tudo o que está nele. Dados pessoais e financeiros vão em Pagamentos/Documentos, que são individuais por cliente.</p>
+      <form id="formImovel">
+        <label>Quem pode ver</label>
+        <div class="checks" id="imovelClientes"></div>
+        <div class="grid2">
+          <div><label>Título</label><input name="titulo" required placeholder="Ex.: Apartamento Solar das Violetas"></div>
+          <div><label>Modalidade</label><select name="modalidade">
+            <option value="aluguel">Aluguel</option><option value="venda">À venda</option>
+          </select></div>
+          <div><label>Endereço</label><input name="endereco" placeholder="Rua, número – bairro, cidade"></div>
+          <div><label>Contrato (aluguel)</label><input name="contrato" placeholder="Ex.: Locação nº 001/2026"></div>
+          <div><label>Início do contrato</label><input name="inicio" type="date"></div>
+          <div><label>Fim do contrato</label><input name="fim" type="date"></div>
+          <div><label>Valor do aluguel (R$)</label><input name="valorAluguel" type="number" step="0.01" min="0"></div>
+          <div><label>Dia do vencimento</label><input name="vencimentoDia" type="number" min="1" max="31"></div>
+          <div><label>Situação (venda)</label><input name="situacao" placeholder="Ex.: Anunciado / Em negociação"></div>
+          <div><label>Link do anúncio (venda)</label><input name="linkAnuncio" type="url" placeholder="https://..."></div>
+          <div><label>Visitas (venda)</label><input name="visitas" placeholder="Ex.: 3 visitas realizadas"></div>
+          <div><label>Propostas (venda)</label><input name="propostas" placeholder="Ex.: 1 proposta em análise"></div>
+        </div>
+        <div style="height:14px"></div>
+        <button class="btn gold" type="submit">Salvar imóvel</button>
+      </form>
+      <div class="lista" id="listaImoveis"></div>
+    </section>
+
+    <!-- PAGAMENTOS -->
+    <section class="card">
+      <h2>3. Pagamento / repasse</h2>
+      <form id="formPagamento">
+        <div class="grid2">
+          <div><label>Cliente</label><select name="uid" id="pagCliente" required></select></div>
+          <div><label>Tipo</label><select name="tipo">
+            <option value="aluguel">Aluguel (inquilino paga)</option>
+            <option value="repasse">Repasse (proprietário recebe)</option>
+          </select></div>
+          <div><label>Descrição</label><input name="descricao" required placeholder="Ex.: Aluguel de janeiro"></div>
+          <div><label>Imóvel</label><input name="imovelTitulo" placeholder="Ex.: Solar das Violetas"></div>
+          <div><label>Valor (R$)</label><input name="valor" type="number" step="0.01" min="0" required></div>
+          <div><label>Vencimento</label><input name="vencimento" type="date" required></div>
+          <div><label>Status</label><select name="status">
+            <option value="aberto">Em aberto</option><option value="pago">Pago</option>
+          </select></div>
+        </div>
+        <div style="height:14px"></div>
+        <button class="btn gold" type="submit">Lançar</button>
+      </form>
+      <div class="lista" id="listaPagamentos"></div>
+    </section>
+
+    <!-- DOCUMENTOS -->
+    <section class="card">
+      <h2>4. Documento (link)</h2>
+      <p class="sub">Cole o link do arquivo no Google Drive compartilhado só com esse cliente. Não suba documentos aqui.</p>
+      <form id="formDocumento">
+        <div class="grid2">
+          <div><label>Cliente</label><select name="uid" id="docCliente" required></select></div>
+          <div><label>Título</label><input name="titulo" required placeholder="Ex.: Contrato de locação assinado"></div>
+          <div><label>Categoria</label><input name="categoria" placeholder="Ex.: Contrato / Recibo / Vistoria"></div>
+          <div><label>Link do documento</label><input name="link" type="url" required placeholder="https://drive.google.com/..."></div>
+        </div>
+        <div style="height:14px"></div>
+        <button class="btn gold" type="submit">Adicionar documento</button>
+      </form>
+      <div class="lista" id="listaDocumentos"></div>
+    </section>
+
+    <!-- ETAPAS DO COMPRADOR -->
+    <section class="card">
+      <h2>5. Etapas da compra (comprador)</h2>
+      <form id="formEtapas">
+        <label>Cliente comprador</label>
+        <select name="uid" id="etapaCliente" required></select>
+        <div class="grid2" id="etapaCampos"></div>
+        <label>Observação para o cliente</label>
+        <textarea name="obs" rows="2" placeholder="Ex.: Aguardando análise do banco."></textarea>
+        <div style="height:14px"></div>
+        <button class="btn gold" type="submit">Salvar etapas</button>
+      </form>
+    </section>
+  </section>
+</main>
+
+<footer class="foot">KEG Melo Negócios Imobiliários · <a href="../">Área do Cliente</a> · <a href="/">Site</a></footer>
+
+<script type="module">
+
+const firebaseConfig = {
+  apiKey: "AIzaSyAxS8gg9aUgTRJ5oi_awFUyWa0klkECwj8",
+  authDomain: "keg-melo-clientes.firebaseapp.com",
+  projectId: "keg-melo-clientes",
+  storageBucket: "keg-melo-clientes.firebasestorage.app",
+  messagingSenderId: "303460149142",
+  appId: "1:303460149142:web:7aab48ff69eb4e2cbf1fb7"
+};
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const moeda = v => Number(v || 0).toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+const dataBR = v => { if(!v) return "—"; const [a,m,d] = String(v).slice(0,10).split("-"); return d ? `${d}/${m}/${a}` : esc(v); };
+const TIPOS = { proprietario:"Proprietário", inquilino:"Inquilino", comprador:"Comprador" };
+const ETAPAS = [["proposta","Proposta"],["documentacao","Documentação"],["financiamento","Financiamento"],["escritura","Escritura"],["chaves","Entrega das chaves"]];
+
+$("#etapaCampos").innerHTML = ETAPAS.map(([k,rot]) =>
+  `<div><label>${rot}</label><select name="${k}">
+     <option value="pendente">Aguardando</option><option value="atual">Em andamento</option><option value="concluida">Concluída</option>
+   </select></div>`).join("");
+
+function mostrar(view){
+  for (const id of ["viewLogin","viewSemAcesso","viewPainel"]) $("#"+id).classList.toggle("hide", id !== view);
+}
+function msg(id, texto, ok=false){
+  const el = $(id); el.textContent = texto; el.className = "msg " + (ok ? "ok" : "err");
+  if (ok) setTimeout(() => { el.className = "msg"; }, 5000);
+}
+
+let db = null;
+let doc, getDoc, setDoc, updateDoc, deleteDoc, addDoc, collection, getDocs;
+let clientes = [], convites = [];
+
+function nomeCliente(uid){
+  const c = clientes.find(c => c.id === uid);
+  return c ? `${c.nome} (${TIPOS[c.tipo] || c.tipo})` : uid;
+}
+function preencherSelects(){
+  const opts = clientes.map(c => `<option value="${esc(c.id)}">${esc(c.nome)} — ${esc(TIPOS[c.tipo] || c.tipo)}</option>`).join("");
+  $("#pagCliente").innerHTML = opts || `<option value="">Nenhum cliente já entrou ainda</option>`;
+  $("#docCliente").innerHTML = opts || `<option value="">Nenhum cliente já entrou ainda</option>`;
+  const compradores = clientes.filter(c => c.tipo === "comprador");
+  $("#etapaCliente").innerHTML = compradores.map(c => `<option value="${esc(c.id)}">${esc(c.nome)}</option>`).join("")
+    || `<option value="">Nenhum comprador já entrou ainda</option>`;
+  $("#imovelClientes").innerHTML = clientes.map(c =>
+    `<label><input type="checkbox" name="uids" value="${esc(c.id)}"> ${esc(c.nome)} — ${esc(TIPOS[c.tipo] || c.tipo)} (${esc(c.email)})</label>`).join("")
+    || `<p class="sub">Nenhum cliente já fez o primeiro login ainda. Cadastre o e-mail acima e peça para o cliente entrar uma vez.</p>`;
+}
+function renderListas(imoveis, pagamentos, documentos){
+  const linhasClientes = [
+    ...clientes.map(c => `<div class="linha"><span><b>${esc(c.nome)}</b> <span class="badge">${esc(TIPOS[c.tipo] || c.tipo)}</span>${c.ativo === false ? ` <span class="badge aberto">desativado</span>` : ""}<br><span class="det">${esc(c.email)} · ${c.ativo === false ? "acesso cortado" : "já acessa"}</span></span>
+      <button class="btn mini perigo" data-del-cliente="${esc(c.id)}" type="button">Remover acesso (corta na hora)</button></div>`),
+    ...convites.filter(cv => !clientes.some(c => c.email === cv.id)).map(cv =>
+      `<div class="linha"><span><b>${esc(cv.nome)}</b> <span class="badge">${esc(TIPOS[cv.tipo] || cv.tipo)}</span><br><span class="det">${esc(cv.id)} · aguardando primeiro login</span></span>
+      <button class="btn mini perigo" data-del-convite="${esc(cv.id)}" type="button">Cancelar</button></div>`)
+  ].join("");
+  $("#listaClientes").innerHTML = linhasClientes || `<p class="sub" style="margin-top:12px">Nenhum cliente cadastrado ainda.</p>`;
+  $("#listaImoveis").innerHTML = imoveis.map(im =>
+    `<div class="linha"><span><b>${esc(im.titulo)}</b> <span class="badge">${im.modalidade === "aluguel" ? "Aluguel" : "À venda"}</span><br>
+     <span class="det">${esc(im.endereco || "")} · vê: ${(im.uids || []).map(u => esc(nomeCliente(u))).join(", ") || "ninguém"}</span></span>
+     <button class="btn mini perigo" data-del="imoveis:${esc(im.id)}" type="button">Excluir</button></div>`).join("")
+    || `<p class="sub" style="margin-top:12px">Nenhum imóvel cadastrado.</p>`;
+  $("#listaPagamentos").innerHTML = pagamentos.map(p =>
+    `<div class="linha"><span><b>${esc(p.descricao)}</b> — ${moeda(p.valor)} <span class="badge ${p.status}">${p.status === "pago" ? "Pago" : "Em aberto"}</span><br>
+     <span class="det">${esc(nomeCliente(p.uid))} · vence ${dataBR(p.vencimento)}</span></span>
+     <span><button class="btn mini ghost" data-toggle-pag="${esc(p.id)}:${p.status}" type="button">${p.status === "pago" ? "Marcar em aberto" : "Marcar pago"}</button>
+     <button class="btn mini perigo" data-del="pagamentos:${esc(p.id)}" type="button">Excluir</button></span></div>`).join("")
+    || `<p class="sub" style="margin-top:12px">Nenhum pagamento lançado.</p>`;
+  $("#listaDocumentos").innerHTML = documentos.map(d =>
+    `<div class="linha"><span><b>${esc(d.titulo)}</b><br><span class="det">${esc(nomeCliente(d.uid))} · <a href="${esc(d.link)}" target="_blank" rel="noopener">abrir link</a></span></span>
+     <button class="btn mini perigo" data-del="documentos:${esc(d.id)}" type="button">Excluir</button></div>`).join("")
+    || `<p class="sub" style="margin-top:12px">Nenhum documento adicionado.</p>`;
+}
+
+async function recarregar(){
+  const [cl, cv, im, pg, dc] = await Promise.all([
+    getDocs(collection(db, "clientes")), getDocs(collection(db, "convites")),
+    getDocs(collection(db, "imoveis")), getDocs(collection(db, "pagamentos")), getDocs(collection(db, "documentos"))
+  ]);
+  const lista = s => s.docs.map(d => ({ id: d.id, ...d.data() }));
+  clientes = lista(cl); convites = lista(cv);
+  preencherSelects();
+  renderListas(lista(im), lista(pg).sort((a,b) => String(b.vencimento).localeCompare(String(a.vencimento))), lista(dc));
+}
+
+function dadosForm(form){
+  const o = {};
+  for (const [k,v] of new FormData(form).entries()) o[k] = typeof v === "string" ? v.trim() : v;
+  return o;
+}
+async function salvar(fn, textoOk){
+  try { await fn(); msg("#painelMsg", textoOk, true); await recarregar(); }
+  catch(e){ console.error(e); msg("#painelMsg", "Não foi possível salvar. Confira os campos e tente de novo."); }
+}
+
+$("#formCliente").addEventListener("submit", ev => {
+  ev.preventDefault();
+  const d = dadosForm(ev.target);
+  const email = d.email.toLowerCase();
+  salvar(async () => {
+    await setDoc(doc(db, "convites", email), { nome: d.nome, tipo: d.tipo, ativo: true, criadoEm: new Date().toISOString() });
+    ev.target.reset();
+  }, "Acesso liberado para " + email + ". Peça para o cliente entrar em kegmeloimoveis.com.br/cliente.");
+});
+$("#formImovel").addEventListener("submit", ev => {
+  ev.preventDefault();
+  const d = dadosForm(ev.target);
+  const uids = [...ev.target.querySelectorAll("input[name=uids]:checked")].map(i => i.value);
+  if (!uids.length){ msg("#painelMsg", "Marque pelo menos um cliente que pode ver o imóvel."); return; }
+  salvar(async () => {
+    await addDoc(collection(db, "imoveis"), { ...d, uids,
+      valorAluguel: d.valorAluguel ? Number(d.valorAluguel) : null,
+      vencimentoDia: d.vencimentoDia ? Number(d.vencimentoDia) : null });
+    ev.target.reset();
+  }, "Imóvel salvo.");
+});
+$("#formPagamento").addEventListener("submit", ev => {
+  ev.preventDefault();
+  const d = dadosForm(ev.target);
+  salvar(async () => {
+    await addDoc(collection(db, "pagamentos"), { ...d, valor: Number(d.valor) });
+    ev.target.reset();
+  }, "Pagamento lançado.");
+});
+$("#formDocumento").addEventListener("submit", ev => {
+  ev.preventDefault();
+  const d = dadosForm(ev.target);
+  salvar(async () => { await addDoc(collection(db, "documentos"), d); ev.target.reset(); }, "Documento adicionado.");
+});
+$("#formEtapas").addEventListener("submit", ev => {
+  ev.preventDefault();
+  const d = dadosForm(ev.target);
+  const etapas = { obs: d.obs };
+  for (const [k] of ETAPAS) etapas[k] = d[k];
+  salvar(async () => { await updateDoc(doc(db, "clientes", d.uid), { etapas }); }, "Etapas salvas.");
+});
+document.addEventListener("click", ev => {
+  const del = ev.target.closest("[data-del]");
+  const delCliente = ev.target.closest("[data-del-cliente]");
+  const delConvite = ev.target.closest("[data-del-convite]");
+  const tog = ev.target.closest("[data-toggle-pag]");
+  if (del){
+    const [col, id] = del.dataset.del.split(":");
+    if (confirm("Excluir este registro?")) salvar(() => deleteDoc(doc(db, col, id)), "Registro excluído.");
+  }
+  if (delCliente && confirm("Remover o acesso deste cliente? Ele perde o acesso na hora, mesmo que ainda esteja ligado a algum imóvel."))
+    salvar(async () => {
+      const c = clientes.find(x => x.id === delCliente.dataset.delCliente);
+      // Apaga cadastro + convite: as regras conferem o cadastro ativo
+      // em toda leitura, então o corte é imediato; sem convite, ele
+      // também não consegue reivindicar o acesso de novo.
+      await deleteDoc(doc(db, "clientes", delCliente.dataset.delCliente));
+      if (c?.email) await deleteDoc(doc(db, "convites", c.email)).catch(() => {});
+    }, "Acesso removido na hora. O cliente não vê mais nada, mesmo ligado a imóvel.");
+  if (delConvite && confirm("Cancelar este convite?"))
+    salvar(() => deleteDoc(doc(db, "convites", delConvite.dataset.delConvite)), "Convite cancelado.");
+  if (tog){
+    const [id, status] = tog.dataset.togglePag.split(":");
+    salvar(() => updateDoc(doc(db, "pagamentos", id), { status: status === "pago" ? "aberto" : "pago" }), "Status atualizado.");
+  }
+});
+
+
+  const { initializeApp } = await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js");
+  const { getAuth, GoogleAuthProvider, signInWithPopup, signInWithEmailAndPassword, signOut, onAuthStateChanged } =
+    await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js");
+  const firestore = await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js");
+  const { getFirestore } = firestore;
+  ({ doc, getDoc, setDoc, updateDoc, deleteDoc, addDoc, collection, getDocs } = firestore);
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  db = getFirestore(app);
+  $("#btnGoogle").addEventListener("click", async () => {
+    try { await signInWithPopup(auth, new GoogleAuthProvider()); }
+    catch(e){ msg("#loginMsg", "Não foi possível entrar com o Google. Tente de novo."); }
+  });
+  $("#formLogin").addEventListener("submit", async ev => {
+    ev.preventDefault();
+    try { await signInWithEmailAndPassword(auth, $("#email").value.trim(), $("#senha").value); }
+    catch(e){ msg("#loginMsg", "E-mail ou senha incorretos."); }
+  });
+  const sair = () => signOut(auth);
+  $("#btnSair1").addEventListener("click", sair);
+  $("#btnSair2").addEventListener("click", sair);
+  onAuthStateChanged(auth, async user => {
+    if (!user){ mostrar("viewLogin"); return; }
+    // Admin também precisa de e-mail verificado (Google já vem verificado).
+    if (!user.emailVerified){
+      $("#semAcessoTexto").textContent = "Confirme seu e-mail pelo link que enviamos e entre de novo. Para o painel, prefira entrar com o Google.";
+      mostrar("viewSemAcesso");
+      return;
+    }
+    try {
+      const admin = await getDoc(doc(db, "admins", user.uid));
+      if (!admin.exists()){ mostrar("viewSemAcesso"); return; }
+      mostrar("viewPainel");
+      await recarregar();
+    } catch(e){ console.error(e); mostrar("viewSemAcesso"); }
+  });
+</script>
+</body>
+</html>
