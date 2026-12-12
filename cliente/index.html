@@ -108,6 +108,15 @@ input{width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:
     <button class="btn ghost" id="btnSair1" type="button">Sair e tentar outra conta</button>
   </section>
 
+  <!-- EQUIPE (administrador) -->
+  <section id="viewEquipe" class="card login hide">
+    <h1>Você é da equipe KEG Melo</h1>
+    <p class="sub" style="font-size:15px;color:var(--ink)">Seu acesso é de administrador. Abra o painel do corretor para cadastrar clientes, imóveis, pagamentos e documentos.</p>
+    <a class="btn gold" href="/cliente/admin/">Abrir painel do corretor</a>
+    <div style="height:10px"></div>
+    <button class="btn ghost" id="btnSairEquipe" type="button">Sair e tentar outra conta</button>
+  </section>
+
   <!-- PAINEL DO CLIENTE -->
   <section id="viewPainel" class="hide">
     <div class="head">
@@ -139,7 +148,7 @@ const TIPOS = { proprietario:"Proprietário", inquilino:"Inquilino", comprador:"
 const ETAPAS = [["proposta","Proposta"],["documentacao","Documentação"],["financiamento","Financiamento"],["escritura","Escritura"],["chaves","Entrega das chaves"]];
 
 function mostrar(view){
-  for (const id of ["viewLogin","viewVerificar","viewSemAcesso","viewPainel"]) $("#"+id).classList.toggle("hide", id !== view);
+  for (const id of ["viewLogin","viewVerificar","viewSemAcesso","viewEquipe","viewPainel"]) $("#"+id).classList.toggle("hide", id !== view);
 }
 function loginMsg(texto, ok=false){
   const el = $("#loginMsg"); el.textContent = texto; el.className = "msg " + (ok ? "ok" : "err");
@@ -276,6 +285,7 @@ function renderPainel(cliente, imoveis, pagamentos, documentos){
   $("#btnSair1").addEventListener("click", sair);
   $("#btnSair2").addEventListener("click", sair);
   $("#btnSairVerif").addEventListener("click", sair);
+  $("#btnSairEquipe").addEventListener("click", sair);
 
   async function carregarCliente(user){
     const refCliente = doc(db, "clientes", user.uid);
@@ -308,6 +318,12 @@ function renderPainel(cliente, imoveis, pagamentos, documentos){
     // convite nem dados — as regras do Firestore também bloqueiam.
     // Google já entra com e-mail verificado e passa direto.
     if (!user.emailVerified){ mostrar("viewVerificar"); return; }
+    // Administrador (existe admins/{uid}): vai para o painel do
+    // corretor, em vez da tela de acesso não liberado.
+    try {
+      const adminSnap = await getDoc(doc(db, "admins", user.uid));
+      if (adminSnap.exists()){ mostrar("viewEquipe"); return; }
+    } catch(e){ /* sem leitura de admins: segue o fluxo do cliente */ }
     try {
       const cliente = await carregarCliente(user);
       if (!cliente) mostrar("viewSemAcesso");

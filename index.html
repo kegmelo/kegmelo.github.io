@@ -39,6 +39,7 @@ html{scroll-padding-top:84px;scroll-behavior:smooth}.hide{display:none!important
 .nav{display:flex;gap:4px 18px;flex-wrap:wrap;margin-left:auto;align-items:center;font-weight:600;font-size:15px}
 .nav a{text-decoration:none;padding:10px 2px}.nav a:hover{color:var(--gold2)}
 .nav .crm-link{background:var(--navy);color:#fff;border-radius:999px;padding:8px 14px}
+.nav .corretor-link{background:transparent;color:var(--gold2);border-radius:999px;padding:8px 14px;box-shadow:inset 0 0 0 2px var(--gold)}
 .mBtn{display:none}
 .mdr{position:fixed;inset:0;z-index:60;display:none}.mdr.open{display:block}
 .mdr .sc{position:absolute;inset:0;background:rgba(10,20,45,.55)}
@@ -72,6 +73,7 @@ html{scroll-padding-top:84px;scroll-behavior:smooth}.hide{display:none!important
   <nav class="nav">
     <a href="#imoveis" data-fin="Venda">Comprar</a><a href="#imoveis" data-fin="Aluguel">Alugar</a><a href="#mcmv">Minha Casa Minha Vida</a><a href="#credito">Pré-análise</a><a href="#avaliar">Avaliar meu imóvel</a><a href="#sobre">Sobre</a><a href="#contato">Contato</a>
     <a class="crm-link" id="clienteLink" href="/cliente/">Área do cliente</a>
+    <a class="corretor-link" id="corretorLink" href="/cliente/admin/">Área do corretor</a>
   </nav>
   <button class="mBtn" id="mBtn" type="button" aria-label="Abrir menu" aria-expanded="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
 </div></header>
@@ -79,6 +81,7 @@ html{scroll-padding-top:84px;scroll-behavior:smooth}.hide{display:none!important
   <div class="hd"><b>KEG <i>Melo</i></b><button class="x" type="button" data-mclose aria-label="Fechar menu">×</button></div>
   <a href="#inicio">Início</a><a href="#imoveis" data-fin="Venda">Comprar</a><a href="#imoveis" data-fin="Aluguel">Alugar</a><a href="#mcmv">Minha Casa Minha Vida</a><a href="#credito">Pré-análise de crédito</a><a href="#avaliar">Avaliar meu imóvel</a><a href="#sobre">Sobre</a><a href="#contato">Contato</a>
   <a href="/cliente/" id="mCliente" style="margin-top:10px;background:var(--gold);color:#14213d;text-align:center;border-radius:999px">Área do cliente</a>
+  <a href="/cliente/admin/" id="mCorretor" style="margin-top:8px;background:transparent;color:#e2bd68;text-align:center;border-radius:999px;box-shadow:inset 0 0 0 2px var(--gold)">Área do corretor</a>
 </nav></div>
 <nav class="abar" id="abar" aria-label="Navegação rápida">
   <a href="#inicio" data-ab="inicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Início</a>
@@ -2228,7 +2231,7 @@ addEventListener('hashchange',()=>{route();const h=parseHash();if(h){if(h.slug){
 renderProps();
 (async()=>{
   try{const u=await claude.use('user');if(u){isOwn=!!await u.isOwner();isEd=isOwn||!!await u.canEdit()}}catch(e){}
-  /* Área do cliente no menu; CRM da equipe só pelo link Equipe no rodapé */
+  /* Áreas do cliente e do corretor no menu; CRM da equipe pelo link Equipe no rodapé */
   try{db=await claude.use('db')}catch(e){}
   if(isEd){voiceInit();try{dls=await claude.use('downloads')}catch(e){}try{assets=await claude.use('assets')}catch(e){}try{sampleFn=await claude.use('sample')}catch(e){}aiReady(!!sampleFn)}
   if(!db){isEd=false;const st=document.getElementById('kegStatic');
