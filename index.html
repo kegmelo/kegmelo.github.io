@@ -71,14 +71,14 @@ html{scroll-padding-top:84px;scroll-behavior:smooth}.hide{display:none!important
   <a class="logo" href="#inicio" aria-label="KEG Melo Negócios Imobiliários"><img src="logo.png" alt="KEG Melo Negócios Imobiliários"></a>
   <nav class="nav">
     <a href="#imoveis" data-fin="Venda">Comprar</a><a href="#imoveis" data-fin="Aluguel">Alugar</a><a href="#mcmv">Minha Casa Minha Vida</a><a href="#credito">Pré-análise</a><a href="#avaliar">Avaliar meu imóvel</a><a href="#sobre">Sobre</a><a href="#contato">Contato</a>
-    <a class="crm-link hide" id="crmLink" href="#crm">Área da corretora</a>
+    <a class="crm-link" id="crmLink" href="https://claude.ai/artifact/Kx3x53jAUXBYeyWN1TNmvh" target="_blank" rel="noopener">Área do corretor</a>
   </nav>
   <button class="mBtn" id="mBtn" type="button" aria-label="Abrir menu" aria-expanded="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
 </div></header>
 <div class="mdr" id="mdr" aria-hidden="true"><div class="sc" data-mclose></div><nav class="pn" aria-label="Menu">
   <div class="hd"><b>KEG <i>Melo</i></b><button class="x" type="button" data-mclose aria-label="Fechar menu">×</button></div>
   <a href="#inicio">Início</a><a href="#imoveis" data-fin="Venda">Comprar</a><a href="#imoveis" data-fin="Aluguel">Alugar</a><a href="#mcmv">Minha Casa Minha Vida</a><a href="#credito">Pré-análise de crédito</a><a href="#avaliar">Avaliar meu imóvel</a><a href="#sobre">Sobre</a><a href="#contato">Contato</a>
-  <a href="#crm" id="mCrm" class="hide" style="margin-top:10px;background:var(--gold);color:#14213d;text-align:center;border-radius:999px">Área da corretora</a>
+  <a href="https://claude.ai/artifact/Kx3x53jAUXBYeyWN1TNmvh" id="mCrm" target="_blank" rel="noopener" style="margin-top:10px;background:var(--gold);color:#14213d;text-align:center;border-radius:999px">Área do corretor</a>
 </nav></div>
 <nav class="abar" id="abar" aria-label="Navegação rápida">
   <a href="#inicio" data-ab="inicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Início</a>
@@ -2228,7 +2228,7 @@ addEventListener('hashchange',()=>{route();const h=parseHash();if(h){if(h.slug){
 renderProps();
 (async()=>{
   try{const u=await claude.use('user');if(u){isOwn=!!await u.isOwner();isEd=isOwn||!!await u.canEdit()}}catch(e){}
-  $('#crmLink').classList.toggle('hide',!isEd);$('#mCrm').classList.toggle('hide',!isEd);
+  $('#crmLink').classList.remove('hide');$('#mCrm').classList.remove('hide');
   try{db=await claude.use('db')}catch(e){}
   if(isEd){voiceInit();try{dls=await claude.use('downloads')}catch(e){}try{assets=await claude.use('assets')}catch(e){}try{sampleFn=await claude.use('sample')}catch(e){}aiReady(!!sampleFn)}
   if(!db){isEd=false;const st=document.getElementById('kegStatic');
