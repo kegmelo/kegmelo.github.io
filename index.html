@@ -2341,7 +2341,12 @@ function kmAnalisar(texto) {
   const ate = /\b(ate|max(imo)?|no maximo|teto)\b/.test(t);
   const valorN = vals.length ? (ate ? Math.max(...vals.map(v => v.n)) : vals[0].n) : 0;
   const fmt = n => n >= 1e6 ? (n / 1e6).toLocaleString('pt-BR', { maximumFractionDigits: 2 }) + ' milhão' : Math.round(n / 1e3) + ' mil';
-  const valor = valorN ? (int === 'Comprar' || int === 'Alugar' || int === 'Minha Casa Minha Vida' ? (ate || int !== 'Vender meu imóvel' ? 'até ' : '') + fmt(valorN) : fmt(valorN)) : '';
+  // Aluguel é sempre valor EXATO (R$ 1.500, R$ 1.800), nunca arredondado para "2 mil".
+  const ehAluguel = int === 'Alugar' || int === 'Colocar para alugar';
+  const fmtAluguel = n => 'R$ ' + Math.round(n).toLocaleString('pt-BR') + '/mês';
+  const valor = valorN ? (ehAluguel
+    ? (int === 'Alugar' ? 'até ' : '') + fmtAluguel(valorN)
+    : (int === 'Comprar' || int === 'Minha Casa Minha Vida' ? 'até ' + fmt(valorN) : fmt(valorN))) : '';
   const quente = /\b(urgente|urgencia|hoje|imediat\w*|a vista|credito aprovado|financiamento aprovado|aprovad[oa]|fgts|entrada de)\b/.test(t);
   const email = (raw.match(/[\w.+-]+@[\w-]+\.[\w.]+/) || [''])[0].toLowerCase();
   const { bairro, cidade } = kmLocal(raw);
@@ -2370,20 +2375,36 @@ function kmParaLead(msg, a, agora) {
   return lead;
 }
 
-// Junta leads repetidos (mesmo telefone): mantém o mais recente e soma o histórico.
+// Nome comparável: sem acento, minúsculo, espaços únicos. Vazio se não for nome de verdade.
+function kmNomeChave(nome) {
+  const n = kmSem(nome).replace(/[^a-z ]+/g, ' ').replace(/\s+/g, ' ').trim();
+  return n.length >= 3 && !n.startsWith('contato') ? n : '';
+}
+// Junta leads repetidos: mesmo telefone OU mesmo nome (quando um dos dois está sem
+// telefone, ou os telefones são iguais). Assim, a segunda mensagem da mesma pessoa,
+// mesmo sem número, entra no contato que já existe em vez de virar duplicado sem telefone.
+// Contra o funil: chavesExistentes pode trazer 'nome:<nome normalizado>' dos contatos
+// já cadastrados; lead sem telefone com nome já existente não é criado de novo.
 function kmDeduplicar(leads, chavesExistentes) {
-  const ja = new Set(chavesExistentes || []); const mapa = new Map();
+  const ja = new Set(chavesExistentes || []); const lista = [];
+  const fundir = (o, l) => {
+    o.hist = o.hist.concat(l.hist); o.obs = (o.obs + '\n' + l.obs).slice(0, 1200);
+    for (const f of ['tel', 'email', 'bairro', 'valor', 'vf', 'busca']) if (!o[f] && l[f]) o[f] = l[f];
+    if (kmNomeChave(l.nome) && !kmNomeChave(o.nome)) o.nome = l.nome;
+    if (o.tel && o.imp.chave.startsWith('txt:')) o.imp.chave = 'tel:' + kmDig(o.tel);
+    if (l.temp === 'Quente') o.temp = 'Quente';
+  };
   for (const l of leads) {
-    const k = l.imp.chave;
+    const k = l.imp.chave, nomeK = kmNomeChave(l.nome), telK = l.tel ? kmDig(l.tel) : '';
     if (ja.has(k)) continue;
-    if (mapa.has(k)) {
-      const o = mapa.get(k);
-      o.hist = o.hist.concat(l.hist); o.obs = (o.obs + '\n' + l.obs).slice(0, 1200);
-      for (const f of ['email', 'bairro', 'valor', 'vf']) if (!o[f] && l[f]) o[f] = l[f];
-      if (l.temp === 'Quente') o.temp = 'Quente';
-    } else mapa.set(k, { ...l, hist: [...l.hist] });
+    if (!telK && nomeK && ja.has('nome:' + nomeK)) continue; // já está no funil com esse nome
+    const igual = lista.find(o =>
+      (telK && o.tel && kmDig(o.tel) === telK) ||
+      (nomeK && kmNomeChave(o.nome) === nomeK && (!telK || !o.tel || kmDig(o.tel) === telK)));
+    if (igual) fundir(igual, l);
+    else lista.push({ ...l, hist: [...l.hist] });
   }
-  return [...mapa.values()];
+  return lista;
 }
 
 // ---------- leitura de exportações ----------
@@ -2536,8 +2557,19 @@ async function kmImportarCaptacoes(lista, dlg) {
 async function kmImportarLeads(brutos, dlg) {
   const db = KX().db;
   const sn = await db.collection('leads').get(), ja = new Set();
-  sn.docs.forEach(d => { const x = d.data(); if (x.tel) ja.add('tel:' + kmDig(x.tel)); if (x.imp && x.imp.chave) ja.add(x.imp.chave); });
-  const novos = kmDeduplicar(brutos.filter(l => l && l.imp), [...ja]);
+  const existentes = sn.docs.map(d => ({ id: d.id, ...d.data() }));
+  existentes.forEach(x => { if (x.tel) ja.add('tel:' + kmDig(x.tel)); if (x.imp && x.imp.chave) ja.add(x.imp.chave); const nk = kmNomeChave(x.nome); if (nk) ja.add('nome:' + nk); });
+  const candidatos = brutos.filter(l => l && l.imp);
+  // Mensagem nova de quem já está no funil (mesmo nome, sem telefone na mensagem):
+  // soma observação e histórico no contato existente, sem criar duplicado.
+  const fusoes = [];
+  for (const l of candidatos) {
+    if (l.tel || ja.has(l.imp.chave)) continue;
+    const nk = kmNomeChave(l.nome); if (!nk) continue;
+    const alvo = existentes.find(x => kmNomeChave(x.nome) === nk);
+    if (alvo && !(alvo.hist || []).some(h => h.x === (l.hist[0] || {}).x)) fusoes.push({ alvo, l });
+  }
+  const novos = kmDeduplicar(candidatos, [...ja]);
   dlg.innerHTML = `<h3 style="margin:0 0 6px">Contatos dos grupos</h3><p class="meta" style="margin:0 0 12px">${brutos.length} contatos de imóveis encontrados · <b>${novos.length} novos</b> (os outros já estão no CRM).</p>
     <div style="max-height:46vh;overflow:auto;display:grid;gap:6px;margin-bottom:14px">${novos.slice(0, 200).map(l => `<div style="border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:14px"><b>${kmEsc(l.nome)}</b> · ${kmEsc(l.int)}${l.bairro ? ' · ' + kmEsc(l.bairro) : ''}${l.valor ? ' · ' + kmEsc(l.valor) : ''}<br><span class="meta">${kmEsc(l.tel || 'sem telefone')} · ${kmEsc(l.orig)} · ${kmEsc((l.imp && l.imp.grupo) || '')}</span></div>`).join('') || '<p>Nada novo para importar.</p>'}</div>
     <div style="display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap"><button type="button" class="btn ghost sm" style="color:inherit" id="kmNo">Cancelar</button>${novos.length ? `<button type="button" class="btn sm" id="kmOk">Importar ${novos.length} para o funil</button>` : ''}</div>`;
@@ -2546,6 +2578,7 @@ async function kmImportarLeads(brutos, dlg) {
   const okb = dlg.querySelector('#kmOk');
   if (okb) okb.onclick = async () => {
     okb.disabled = true; let n = 0; const agora = new Date().toISOString();
+    for (const { alvo, l } of fusoes) { try { await db.collection('leads').doc(alvo.id).update({ obs: ((alvo.obs || '') + '\n' + l.obs).slice(0, 1200), hist: [...(alvo.hist || []), ...l.hist], atual: agora, ...(l.temp === 'Quente' ? { temp: 'Quente' } : {}) }); } catch (err) {} }
     for (const l of novos) { try { await db.collection('leads').add({ ...l, status: 'novo', criado: agora, atual: agora }); n++; okb.textContent = 'Importando… ' + n + '/' + novos.length; } catch (err) {} }
     dlg.close(); kmFlash(n + ' contato(s) importado(s) para o funil, na etapa Novo.');
   };
