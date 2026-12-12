@@ -922,7 +922,7 @@ let favs=[],onlyFav=false;try{favs=JSON.parse(localStorage.getItem('kegFav')||'[
 const isFav=id=>favs.includes(id);
 function togFav(id){favs=isFav(id)?favs.filter(x=>x!==id):[...favs,id];try{localStorage.setItem('kegFav',JSON.stringify(favs))}catch(e){}renderProps()}
 const codeKey=p=>String(p.cod||'').toLowerCase().replace(/[^a-z0-9]/g,'');
-const SITE=()=>{let b='';try{b=localStorage.getItem('kegBase')||''}catch(e){}return (/^https:[/][/]/.test(b)?b:'https://alvathom.github.io/keg-melo').replace(/[/]+$/,'')+'/'};
+const SITE=()=>{let b='';try{b=localStorage.getItem('kegBase')||''}catch(e){}return (/^https:[/][/]/.test(b)?b:'https://kegmeloimoveis.com.br').replace(/[/]+$/,'')+'/'};
 function imvLink(p,slug){const k=codeKey(p);return SITE()+'#'+(slug?'c-'+slug+(k?'-i-'+k:''):(k?'i-'+k:'inicio'))}
 const shareMsg=(p,link)=>`${p.tit}${p.cod?' ('+p.cod+')':''}\n${locOf(p)} · ${finTxt(p)}\nVeja fotos, vídeo e detalhes: ${link}`;
 async function copyTxt(t,ok){try{await navigator.clipboard.writeText(t);flash(ok)}catch(e){flash('Copie o link: '+t)}}
