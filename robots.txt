@@ -1,5 +1,5 @@
 User-agent: *
 Allow: /
-Disallow: /cliente/
+Disallow: /cliente/admin/
 
 Sitemap: https://kegmeloimoveis.com.br/sitemap.xml
