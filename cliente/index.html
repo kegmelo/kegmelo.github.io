@@ -103,7 +103,7 @@ input{width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:
   <section id="viewSemAcesso" class="card login hide">
     <h1>Quase lá</h1>
     <p class="sub" style="font-size:15px;color:var(--ink)">Seu acesso ainda não foi liberado. Fale com a KEG Melo no WhatsApp.</p>
-    <a class="btn wa" href="https://wa.me/5511953987241?text=Ol%C3%A1!%20Quero%20liberar%20meu%20acesso%20%C3%A0%20%C3%81rea%20do%20Cliente%20da%20KEG%20Melo." target="_blank" rel="noopener">Falar no WhatsApp</a>
+    <a class="btn wa" href="https://wa.me/5511953987241?text=Ol%C3%A1%21%20Quero%20liberar%20meu%20acesso%20%C3%A0%20%C3%81rea%20do%20Cliente%20da%20KEG%20Melo.%0AOrigem%3A%20site%20KEG%20Melo%20%C2%B7%20p%C3%A1gina%20%C3%81rea%20do%20Cliente%20%C2%B7%20bot%C3%A3o%20liberar%20acesso." target="_blank" rel="noopener">Falar no WhatsApp</a>
     <div style="height:10px"></div>
     <button class="btn ghost" id="btnSair1" type="button">Sair e tentar outra conta</button>
   </section>
@@ -218,7 +218,7 @@ function renderPainel(cliente, imoveis, pagamentos, documentos){
     <p><a href="${esc(d.link)}" target="_blank" rel="noopener">Abrir / baixar documento</a></p></div>`).join("");
   html += secao("Documentos e contratos", docs, "Nenhum documento disponível ainda.");
   html += `<section class="card"><h2>Precisa de ajuda?</h2><p class="sub">Fale com a KEG Melo pelo WhatsApp (11) 95398-7241.</p>
-    <a class="btn wa" href="https://wa.me/5511953987241" target="_blank" rel="noopener">Falar no WhatsApp</a></section>`;
+    <a class="btn wa" href="https://wa.me/5511953987241?text=Ol%C3%A1%21%20Preciso%20de%20ajuda%20na%20%C3%81rea%20do%20Cliente%20da%20KEG%20Melo.%0AOrigem%3A%20site%20KEG%20Melo%20%C2%B7%20p%C3%A1gina%20%C3%81rea%20do%20Cliente%20%C2%B7%20bot%C3%A3o%20ajuda%20no%20painel%20do%20cliente." target="_blank" rel="noopener">Falar no WhatsApp</a></section>`;
   $("#painelConteudo").innerHTML = html;
   mostrar("viewPainel");
 }
