@@ -25,7 +25,7 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Montserrat,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{line-height:1.08;text-wrap:balance;margin:0 0 .4em}h2{font-size:clamp(28px,3.4vw,40px);font-weight:800}
+h1,h2,h3{line-height:1.08;text-wrap:balance;margin:0 0 .4em}h2{font-size:clamp(28px,3.4vw,40px);font-weight:700}
 a{color:inherit}.wrap{max-width:1240px;margin:0 auto}.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}
 .script{font-family:"Great Vibes",cursive;font-weight:400;color:var(--gold2)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;border:0;font:700 15px Montserrat,sans-serif;text-decoration:none;cursor:pointer;background:var(--gold);color:#14213d}.btn.ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}.btn.navy{background:var(--navy);color:#fff}.btn.sm{min-height:40px;padding:0 14px;font-size:14px}
@@ -43,10 +43,10 @@ html{scroll-padding-top:84px;scroll-behavior:smooth;overflow-x:clip}.hide{displa
 .top .wrap{display:flex;align-items:center;gap:18px;padding:8px max(5vw,16px);flex-wrap:wrap}
 .logo{display:block;background:none;padding:0}.logo img{height:54px;width:auto;display:block;transition:height .25s ease}
 .top.cover .logo img{height:88px}.top{transition:padding .25s ease}
-.nav{display:flex;gap:4px 18px;flex-wrap:wrap;margin-left:auto;align-items:center;font-weight:600;font-size:15px}
+.nav{display:flex;gap:4px 16px;flex-wrap:wrap;margin-left:auto;align-items:center;font-weight:600;font-size:15px}
 .nav a{text-decoration:none;padding:10px 2px;display:inline-flex;align-items:center;min-height:44px}.nav a:hover{color:light-dark(#8a6514,#e2bd68)}
 .nav .crm-link{background:var(--navy);color:#fff;border-radius:999px;padding:8px 14px}
-.nav .corretor-link{background:transparent;color:light-dark(#8a6514,#e2bd68);border-radius:999px;padding:8px 14px;box-shadow:inset 0 0 0 2px var(--gold)}
+.nav .corretor-link{color:var(--mute);font-weight:500;font-size:14px;margin-left:8px}.nav .corretor-link:hover{color:light-dark(#8a6514,#e2bd68)}
 .mBtn{display:none}
 .mdr{position:fixed;inset:0;z-index:60;display:none}.mdr.open{display:block}
 .mdr .sc{position:absolute;inset:0;background:rgba(10,20,45,.55)}
@@ -79,8 +79,8 @@ html{scroll-padding-top:84px;scroll-behavior:smooth;overflow-x:clip}.hide{displa
   <a class="logo" href="#inicio" aria-label="KEG Melo Negócios Imobiliários"><img src="logo.png" alt="KEG Melo Negócios Imobiliários"></a>
   <nav class="nav">
     <a href="#imoveis" data-fin="Venda">Comprar</a><a href="#imoveis" data-fin="Aluguel">Alugar</a><a href="#mcmv">Minha Casa Minha Vida</a><a href="#credito">Pré-análise</a><a href="#avaliar">Avaliar meu imóvel</a><a href="#sobre">Sobre</a><a href="#contato">Contato</a>
-    <a class="crm-link" id="clienteLink" href="/cliente/">Área do cliente</a>
     <a class="corretor-link" id="corretorLink" href="/cliente/admin/">Área do corretor</a>
+    <a class="crm-link" id="clienteLink" href="/cliente/">Área do cliente</a>
   </nav>
   <button class="mBtn" id="mBtn" type="button" aria-label="Abrir menu" aria-expanded="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
 </div></header>
@@ -107,24 +107,24 @@ html{scroll-padding-top:84px;scroll-behavior:smooth;overflow-x:clip}.hide{displa
 .hero{background:var(--navy);color:#fff;position:relative;overflow:hidden}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;position:relative;z-index:1}
 .hero .script{font-size:clamp(24px,2.6vw,32px);color:#e2bd68;line-height:1.15;display:block;margin-bottom:6px}
-.hero h1{font-size:clamp(34px,4.4vw,52px);font-weight:800}.hero p{font-size:17px;color:#d7dcea;max-width:34em}
+.hero h1{font-size:clamp(34px,4.4vw,52px);font-weight:700}.hero p{font-size:17px;color:#d7dcea;max-width:34em}
 .tstrip{background:#0a1838;color:#cfd6e6;font-size:13px}.tstrip .wrap{display:flex;gap:22px;align-items:center;padding:7px max(5vw,16px);flex-wrap:wrap}.tstrip a{color:inherit;text-decoration:none;display:inline-flex;gap:6px;align-items:center}.tstrip a:hover{color:var(--gold)}.tstrip .tsr{margin-left:auto;color:#e2bd68}
 @media(max-width:760px){.tstrip{display:none}}
 .hsearch{margin-top:22px;background:#fff;color:var(--ink);border-radius:18px;padding:16px;display:grid;gap:10px;box-shadow:0 18px 40px -20px rgba(0,0,0,.5);max-width:560px}.hsearch b{font-size:16px;color:var(--navy)}
 .hsearch input,.hsearch select{min-height:46px}.hsr{display:grid;grid-template-columns:1fr 1fr auto;gap:8px}
 @media(max-width:520px){.hsr{grid-template-columns:1fr 1fr}.hsr .btn{grid-column:1/-1}}
 .hero .ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}.hero .btn.ghost{color:#fff}
-.creci{display:inline-flex;gap:10px;align-items:center;margin-top:22px;font-size:14px;color:#cfd6e8}.creci b{background:linear-gradient(#e2bd68,#b8892d);color:#14213d;padding:4px 12px;border-radius:8px}
-.hlogo{position:relative;width:min(100%,440px);aspect-ratio:1;margin:0 auto;display:grid;place-items:center}
-.hlogo::before{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 50% 45%,rgba(226,189,104,.35),transparent 68%);border:2px solid rgba(226,189,104,.55);box-shadow:0 0 0 10px rgba(226,189,104,.08)}
-.hlogo img{position:relative;width:78%;height:auto;background:#fff;border-radius:50%;padding:15%;box-sizing:border-box;box-shadow:0 24px 60px -20px rgba(0,0,0,.55);aspect-ratio:1;object-fit:contain}
+.creci{display:inline-flex;gap:10px;align-items:center;margin-top:22px;font-size:14px;color:#cfd6e8}.creci b{background:#d9b465;color:#14213d;padding:4px 12px;border-radius:8px}
+.hfig{margin:0;width:100%;max-width:560px;justify-self:end;background:#0a1838;border-radius:20px;overflow:hidden;border:1px solid rgba(217,180,101,.35);box-shadow:0 24px 60px -28px rgba(0,0,0,.6);cursor:pointer;padding:0;font:inherit;color:inherit;text-align:left;display:block;transition:border-color .2s ease}
+.hfig:hover{border-color:#d9b465}.hero .hfig img{display:block;width:100%;height:auto!important;max-height:none!important;aspect-ratio:4/3;object-fit:cover}
+.hfig figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 12px;padding:14px 18px}.hfig figcaption span{font-size:14px;color:#cfd6e8}.hfig figcaption b{display:block;color:#fff;font-size:16px;font-weight:600}.hfig figcaption em{font-style:normal;color:#e2bd68;font-weight:700;font-size:18px;font-variant-numeric:tabular-nums;white-space:nowrap}
 .ribbon{position:absolute;inset:auto 0 0 0;height:70px;z-index:0}
-@media(max-width:820px){.hero .wrap{grid-template-columns:1fr}.hlogo{width:min(86%,360px)}}
+@media(max-width:820px){.hero .wrap{grid-template-columns:1fr}.hfig{justify-self:stretch;max-width:none;width:100%;min-width:0}}
 </style>
 <section class="hero band" id="inicio">
   <div class="wrap">
     <div>
-      <span class="script">Transformando sonhos em lares e conquistas em histórias para toda a vida.</span>
+      <span class="script">Transformando sonhos em lares e conquistas em histórias para toda a vida</span>
       <h1>Seu novo lar na Grande São Paulo</h1>
       <p>Compra, venda e locação em toda a Grande São Paulo, com atendimento humanizado e personalizado. Especialista em Minha Casa Minha Vida.</p>
       <div class="ctas">
@@ -138,37 +138,36 @@ html{scroll-padding-top:84px;scroll-behavior:smooth;overflow-x:clip}.hide{displa
         <button class="btn" type="submit">Buscar</button></div></form>
       <div class="creci"><span id="pHero">Kelly Melo · Corretora de Imóveis · 5 anos de mercado em Osasco</span> <b id="pHeroC">CRECI 261224</b></div>
     </div>
-    <div class="hlogo"><img src="logo.png" alt="KEG Melo Negócios Imobiliários" width="420" height="420"></div>
+    <figure class="hfig" data-hero="villagio-ecovida" role="button" tabindex="0" aria-label="Ver o imóvel Villagio Ecovida"><img src="fotos/ecovida-sacada.jpg" alt="Sacada do Villagio Ecovida com vista livre para Osasco" width="1280" height="960" fetchpriority="high"><figcaption><span><b>Villagio Ecovida</b>2 dormitórios com sacada · Santa Maria, Osasco</span><em>R$ 330.000</em></figcaption></figure>
   </div>
   <svg class="ribbon" viewBox="0 0 1200 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60 C300 10 700 70 1200 0 V70 H0Z" fill="var(--bg)"/><path d="M0 52 C300 2 700 62 1200 -8" fill="none" stroke="#c79a3b" stroke-width="4"/></svg>
 </section>
 
 <style>
-.feats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border:1px solid var(--line);border-radius:22px;background:var(--card);overflow:hidden}
+.feats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border:1px solid var(--line);border-radius:22px;background:var(--card);overflow:hidden}
 .feat{padding:26px 22px;text-align:center;border-left:1px solid var(--line)}.feat:first-child{border-left:0}
-.feat svg{width:54px;height:54px;color:var(--gold2)}.feat h3{font-size:15px;margin:10px 0 6px;font-weight:800;color:var(--ink)}.feat p{margin:0;font-size:14px;color:var(--mute)}
-@media(max-width:860px){.feats{grid-template-columns:repeat(2,minmax(0,1fr))}.feat:nth-child(3){border-left:0}.feat:nth-child(n+3){border-top:1px solid var(--line)}}
+.feat svg{width:54px;height:54px;color:var(--gold2)}.feat h3{font-size:16px;margin:12px 0 8px;font-weight:700;color:var(--ink)}.feat p{margin:0;font-size:14px;color:var(--mute)}
+@media(max-width:860px){.feats{grid-template-columns:1fr}.feat{border-left:0;border-top:1px solid var(--line)}.feat:first-child{border-top:0}}
 @media(max-width:440px){.feats{grid-template-columns:1fr}.feat{border-left:0;border-top:1px solid var(--line)}.feat:first-child{border-top:0}}
 </style>
 <section class="band" style="padding-top:28px"><div class="wrap feats">
   <div class="feat"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M6 24 24 9l18 15"/><path d="M11 21v19h26V21"/><circle cx="34" cy="12" r="5" fill="#f3b21b" stroke="none"/><path d="M20 40V29h8v11"/></svg><h3>Minha Casa Minha Vida</h3><p>Orientação completa para usar o programa e o FGTS na sua compra.</p></div>
-  <div class="feat"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="15" cy="11" r="5"/><circle cx="33" cy="11" r="5"/><path d="M7 40V25a7 7 0 0 1 7-7h3l6 8M41 40V25a7 7 0 0 0-7-7h-3l-6 8"/><path d="M19 28l5 4 5-4"/></svg><h3>Atendimento personalizado</h3><p>Busca feita sob medida para o seu orçamento e a rotina da sua família.</p></div>
-  <div class="feat"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M24 22s-9-5-9-11a5 5 0 0 1 9-3 5 5 0 0 1 9 3c0 6-9 11-9 11Z"/><path d="M5 26l7 10c2 3 5 4 8 4h4M43 26l-7 10c-2 3-5 4-8 4h-4"/></svg><h3>Atendimento humanizado</h3><p>Explico cada etapa com calma, sem pressa e sem letra miúda.</p></div>
-  <div class="feat"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M6 22 24 7l18 15v19H6Z"/><path d="M24 34s-7-4-7-9a4 4 0 0 1 7-2 4 4 0 0 1 7 2c0 5-7 9-7 9Z"/></svg><h3>Acolhimento que faz a diferença</h3><p>Do primeiro contato à entrega das chaves, conte comigo!</p></div>
+    <div class="feat"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M24 22s-9-5-9-11a5 5 0 0 1 9-3 5 5 0 0 1 9 3c0 6-9 11-9 11Z"/><path d="M5 26l7 10c2 3 5 4 8 4h4M43 26l-7 10c-2 3-5 4-8 4h-4"/></svg><h3>Atendimento sob medida</h3><p>Busca feita para o seu orçamento e a rotina da sua família, explicada com calma e sem letra miúda.</p></div>
+  <div class="feat"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M6 22 24 7l18 15v19H6Z"/><path d="M24 34s-7-4-7-9a4 4 0 0 1 7-2 4 4 0 0 1 7 2c0 5-7 9-7 9Z"/></svg><h3>Acolhimento que faz a diferença</h3><p>Do primeiro contato à entrega das chaves, conte comigo.</p></div>
 </div></section>
 
 <style>
 .head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:22px}.head p{margin:0;color:var(--mute);max-width:40em}
 .filters{display:flex;gap:10px;flex-wrap:wrap}.filters select{width:auto;min-width:150px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px}
-.prop{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;cursor:pointer;text-align:left;padding:0;font:inherit;color:inherit;transition:transform .2s,box-shadow .2s}
-.prop:hover{transform:translateY(-3px);box-shadow:0 14px 30px -18px rgba(13,31,74,.5)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
+.prop{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;cursor:pointer;text-align:left;padding:0;font:inherit;color:inherit;transition:border-color .2s ease}
+.prop:hover{border-color:var(--gold)}
 .ph{aspect-ratio:4/3;background:linear-gradient(135deg,#16306e,#0d1f4a);position:relative;display:grid;place-items:center;color:#c79a3b}.ph img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
 .tag{position:absolute;top:12px;left:12px;background:#fff;color:#0d1f4a;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px}.tag.m{left:auto;right:12px;background:#1f6b2a;color:#fff}.tag.v{top:auto;left:auto;right:12px;bottom:12px;background:#c79a3b;color:#14213d}.ph img{object-position:center 30%}.tag.x{top:auto;bottom:12px;background:#0d1f4ae0;color:#e2bd68}
 .pb{padding:16px 18px 18px;display:grid;gap:6px}.pb h3{font-size:18px;margin:0}.loc{color:var(--mute);font-size:14px}
-.price{font-size:20px;font-weight:800;color:light-dark(#8a6514,#e2bd68);white-space:nowrap}.specs{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--mute)}.specs span{white-space:nowrap}
+.price{font-size:20px;font-weight:700;font-variant-numeric:tabular-nums;color:light-dark(#8a6514,#e2bd68);white-space:nowrap}.specs{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--mute)}.specs span{white-space:nowrap}
 .bk{display:flex;gap:8px;align-items:center;margin-top:6px;padding-top:10px;border-top:1px solid var(--line);font-size:13px;color:var(--mute)}.bk img{width:30px;height:30px;border-radius:50%;object-fit:cover;border:1.5px solid #c79a3b}.bk b{color:var(--ink)}
-.moref{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:-8px 0 20px}.moref input,.moref select{width:auto;flex:0 1 170px}.chips2{display:flex;gap:8px;flex-wrap:wrap;width:100%}.chips2 button{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 14px;font:600 14px Montserrat;cursor:pointer;min-height:40px}.chips2 button[aria-pressed=true]{background:var(--navy);color:#e2bd68;border-color:var(--navy)}
+.moref{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:-8px 0 20px}.moref input,.moref select{width:auto;flex:0 1 180px}.chips2{display:flex;gap:8px;flex-wrap:wrap;width:100%}.chips2 button{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 14px;font:600 14px Montserrat;cursor:pointer;min-height:40px}.chips2 button[aria-pressed=true]{background:var(--navy);color:#e2bd68;border-color:var(--navy)}
 .empty{border:2px dashed var(--line);border-radius:20px;padding:36px 22px;text-align:center;color:var(--mute)}.empty h3{color:var(--ink)}
 #site .btn.sm,#dView .btn.sm{min-height:44px}#site .chips2 button{min-height:44px}#site details summary{min-height:44px;display:flex;align-items:center}footer a{display:inline-flex;align-items:center;min-height:44px}#site .info a{display:inline-flex;align-items:center;min-height:44px}
 </style>
@@ -184,7 +183,7 @@ html{scroll-padding-top:84px;scroll-behavior:smooth;overflow-x:clip}.hide{displa
     </div>
   </div>
   <div class="moref">
-    <input id="fMin" inputmode="numeric" placeholder="Preço mínimo (R$)" aria-label="Preço mínimo"><input id="fMax" inputmode="numeric" placeholder="Preço máximo (R$)" aria-label="Preço máximo">
+    <input id="fMin" inputmode="numeric" placeholder="Preço mín. (R$)" aria-label="Preço mínimo"><input id="fMax" inputmode="numeric" placeholder="Preço máx. (R$)" aria-label="Preço máximo">
     <select id="fQ2" aria-label="Dormitórios"><option value="">Dormitórios</option><option value="1">1 ou mais</option><option value="2">2 ou mais</option><option value="3">3 ou mais</option><option value="4">4 ou mais</option></select>
     <select id="fV" aria-label="Vagas"><option value="">Vagas</option><option value="1">1 ou mais</option><option value="2">2 ou mais</option><option value="3">3 ou mais</option></select>
     <select id="fOrd" aria-label="Ordenar"><option value="">Mais recentes</option><option value="pa">Menor preço</option><option value="pd">Maior preço</option><option value="ad">Maior área</option></select>
@@ -271,11 +270,11 @@ html{scroll-padding-top:84px;scroll-behavior:smooth;overflow-x:clip}.hide{displa
 .badge{background:var(--navy);color:#fff;border-radius:28px;padding:34px 28px;text-align:center;position:relative;overflow:hidden}
 .badge .nm{font:800 clamp(34px,4vw,46px)/1 "Playfair Display",serif;margin:8px 0}.badge .script{font-size:38px;color:#e2bd68}
 .badge .kp{width:min(200px,60%);height:auto;aspect-ratio:1;border-radius:50%;object-fit:cover;border:5px solid #c79a3b;box-shadow:0 0 0 8px #16306e;display:block;margin:0 auto 8px}.yrs{display:flex;gap:18px;flex-wrap:wrap;margin-top:18px}.yrs div{background:var(--soft);border-radius:16px;padding:12px 18px}.yrs b{display:block;font-size:30px;line-height:1;color:var(--gold2)}.yrs span{font-size:14px;color:var(--mute)}
-.badge .c{display:inline-block;margin-top:12px;background:linear-gradient(#e2bd68,#b8892d);color:#14213d;font-weight:800;padding:6px 16px;border-radius:10px}
+.badge .c{display:inline-block;margin-top:12px;background:#d9b465;color:#14213d;font-weight:800;padding:6px 16px;border-radius:10px}
 @media(max-width:820px){.about .wrap{grid-template-columns:1fr}}
 </style>
 <section class="band about" id="sobre"><div class="wrap">
-  <div class="badge"><img class="kp" id="pFoto" src="kelly.jpg" alt="Kelly Melo, corretora de imóveis" width="200" height="200"><span class="script">Conte comigo!</span><div class="nm" id="pNome">Kelly Melo</div><div id="pTit">Corretora de Imóveis</div><span class="c" id="pCreci">CRECI 261224</span></div>
+  <div class="badge"><img class="kp" id="pFoto" src="kelly.jpg" alt="Kelly Melo, corretora de imóveis" width="200" height="200"><span class="script">Conte comigo</span><div class="nm" id="pNome">Kelly Melo</div><div id="pTit">Corretora de Imóveis</div><span class="c" id="pCreci">CRECI 261224</span></div>
   <div>
     <h2>Quem vai cuidar do seu negócio</h2>
     <div id="pBio"><p>Sou a Kelly Melo, corretora de imóveis à frente da KEG Melo Negócios Imobiliários. Há 5 anos trabalho com compra e venda de imóveis em Osasco e região, e hoje atendo principalmente a região de Santa Maria, ajudando famílias a comprar, vender e alugar com segurança.</p>
@@ -883,7 +882,7 @@ footer{background:#081330;color:#aeb7cd;font-size:14px}footer .wrap{display:flex
 </style>
 <footer class="band" style="padding-block:28px"><div class="wrap">
   <div><b>KEG Melo Negócios Imobiliários</b> <a id="teamLink" href="https://claude.ai/artifact/Kx3x53jAUXBYeyWN1TNmvh" target="_blank" rel="noopener" style="color:inherit;opacity:.7;font-size:12px;margin-left:8px">Equipe</a><br>CNPJ 68.631.657/0001-90 · CRECI-J 054965-J<br>Kelly Melo · Corretora de Imóveis · CRECI 261224<br><i style="color:#e2bd68">Onde seus sonhos encontram um endereço e sua família encontra um lar.</i></div>
-  <div><a href="/vender/">Vender seu imóvel em Osasco</a><br><a href="/santa-maria-osasco/">Imóveis em Santa Maria, Osasco</a></div>
+  <div><a href="/vender/">Vender seu imóvel em Osasco</a><br><a href="/santa-maria-osasco/">Imóveis em Santa Maria, Osasco</a><br><a href="/privacidade/">Privacidade e termos de uso</a></div>
   <div id="ftCont">(11) 95398-7241 · corretorakellymelo@gmail.com<br>Osasco – Região Santa Maria</div>
 </div></footer>
 
@@ -2761,5 +2760,6 @@ if (kmB) {
 })();
 
 </script>
+<script>document.addEventListener('click',e=>{const f=e.target.closest('[data-hero]');if(!f)return;const c=document.querySelector('#props .prop[data-id="'+f.dataset.hero+'"]');if(c)c.click();else location.hash='imoveis'});document.addEventListener('keydown',e=>{const f=e.target.closest&&e.target.closest('[data-hero]');if(f&&(e.key==='Enter'||e.key===' ')){e.preventDefault();f.click()}});</script>
 </body>
 </html>
