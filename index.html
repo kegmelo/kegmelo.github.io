@@ -79,7 +79,7 @@ html{scroll-padding-top:84px;scroll-behavior:smooth;overflow-x:clip}.hide{displa
   <a class="logo" href="#inicio" aria-label="KEG Melo Negócios Imobiliários"><img src="logo.png" alt="KEG Melo Negócios Imobiliários"></a>
   <nav class="nav">
     <a href="#imoveis" data-fin="Venda">Comprar</a><a href="#imoveis" data-fin="Aluguel">Alugar</a><a href="#mcmv">Minha Casa Minha Vida</a><a href="#credito">Pré-análise</a><a href="#avaliar">Avaliar meu imóvel</a><a href="#sobre">Sobre</a><a href="#contato">Contato</a>
-    <a class="corretor-link" id="corretorLink" href="/cliente/admin/">Área do corretor</a>
+    <a class="corretor-link" id="corretorLink" href="https://claude.ai/artifact/Kx3x53jAUXBYeyWN1TNmvh#crm">Área do corretor</a>
     <a class="crm-link" id="clienteLink" href="/cliente/">Área do cliente</a>
   </nav>
   <button class="mBtn" id="mBtn" type="button" aria-label="Abrir menu" aria-expanded="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
@@ -88,7 +88,7 @@ html{scroll-padding-top:84px;scroll-behavior:smooth;overflow-x:clip}.hide{displa
   <div class="hd"><b>KEG <i>Melo</i></b><button class="x" type="button" data-mclose aria-label="Fechar menu">×</button></div>
   <a href="#inicio">Início</a><a href="#imoveis" data-fin="Venda">Comprar</a><a href="#imoveis" data-fin="Aluguel">Alugar</a><a href="#mcmv">Minha Casa Minha Vida</a><a href="#credito">Pré-análise de crédito</a><a href="#avaliar">Avaliar meu imóvel</a><a href="#sobre">Sobre</a><a href="#contato">Contato</a>
   <a href="/cliente/" id="mCliente" style="margin-top:10px;background:var(--gold);color:#14213d;text-align:center;border-radius:999px">Área do cliente</a>
-  <a href="/cliente/admin/" id="mCorretor" style="margin-top:8px;background:transparent;color:#e2bd68;text-align:center;border-radius:999px;box-shadow:inset 0 0 0 2px var(--gold)">Área do corretor</a>
+  <a href="https://claude.ai/artifact/Kx3x53jAUXBYeyWN1TNmvh#crm" id="mCorretor" style="margin-top:8px;background:transparent;color:#e2bd68;text-align:center;border-radius:999px;box-shadow:inset 0 0 0 2px var(--gold)">Área do corretor</a>
 </nav></div>
 <nav class="abar" id="abar" aria-label="Navegação rápida">
   <a href="#inicio" data-ab="inicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Início</a>
@@ -881,7 +881,7 @@ dialog{border:0;border-radius:22px;padding:0;width:min(680px,94vw);background:va
 footer{background:#081330;color:#aeb7cd;font-size:14px}footer .wrap{display:flex;gap:16px 30px;flex-wrap:wrap;justify-content:space-between;align-items:center}footer b{color:#fff}
 </style>
 <footer class="band" style="padding-block:28px"><div class="wrap">
-  <div><b>KEG Melo Negócios Imobiliários</b> <a id="teamLink" href="https://claude.ai/artifact/Kx3x53jAUXBYeyWN1TNmvh" target="_blank" rel="noopener" style="color:inherit;opacity:.7;font-size:12px;margin-left:8px">Equipe</a><br>CNPJ 68.631.657/0001-90 · CRECI-J 054965-J<br>Kelly Melo · Corretora de Imóveis · CRECI 261224<br><i style="color:#e2bd68">Onde seus sonhos encontram um endereço e sua família encontra um lar.</i></div>
+  <div><b>KEG Melo Negócios Imobiliários</b> <a id="teamLink" href="https://claude.ai/artifact/Kx3x53jAUXBYeyWN1TNmvh#crm" target="_blank" rel="noopener" style="color:inherit;opacity:.7;font-size:12px;margin-left:8px">Equipe</a><br>CNPJ 68.631.657/0001-90 · CRECI-J 054965-J<br>Kelly Melo · Corretora de Imóveis · CRECI 261224<br><i style="color:#e2bd68">Onde seus sonhos encontram um endereço e sua família encontra um lar.</i></div>
   <div><a href="/vender/">Vender seu imóvel em Osasco</a><br><a href="/santa-maria-osasco/">Imóveis em Santa Maria, Osasco</a><br><a href="/privacidade/">Privacidade e termos de uso</a></div>
   <div id="ftCont">(11) 95398-7241 · corretorakellymelo@gmail.com<br>Osasco – Região Santa Maria</div>
 </div></footer>
@@ -2244,6 +2244,7 @@ $('#myPerf').addEventListener('click',()=>{const m=ME();if(m)openPerf(m.login,m.
 
 /* rotas */
 function route(){
+  if(location.hash==='#crm'&&!(window.claude&&claude.use)){location.replace('https://claude.ai/artifact/Kx3x53jAUXBYeyWN1TNmvh#crm');return}
   const crm=location.hash==='#crm';$('#site').classList.toggle('hide',crm);$('#crm').classList.toggle('hide',!crm);if(!crm){document.querySelector('.top').classList.remove('hide');$('#tstrip').classList.remove('hide')}
   if(crm){window.scrollTo(0,0);renderCRM()}
 }
