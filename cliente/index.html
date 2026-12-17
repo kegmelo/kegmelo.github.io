@@ -74,6 +74,10 @@ input{width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:
   <section id="viewLogin" class="card login">
     <h1>Área do Cliente</h1>
     <p class="sub">Entre para ver seus imóveis, contratos, documentos e pagamentos. O acesso é liberado pela KEG Melo para proprietários, inquilinos e compradores.</p>
+    <label style="display:flex;gap:10px;align-items:flex-start;text-align:left;font-size:13.5px;margin:14px 0">
+      <input id="aceite" type="checkbox" style="width:20px;height:20px;flex:0 0 20px;margin-top:1px">
+      <span>Tenho 18 anos ou mais e li e aceito a <a href="/privacidade/" target="_blank" rel="noopener">Política de Privacidade e os Termos de Uso</a> (versão de 17/12/2026).</span>
+    </label>
     <button class="btn ghost" id="btnGoogle" type="button">Entrar com Google</button>
     <div class="ou">ou com e-mail e senha</div>
     <form id="formLogin">
@@ -86,7 +90,7 @@ input{width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:
     </form>
     <button class="link" id="btnEsqueci" type="button">Esqueci minha senha</button><br>
     <button class="link" id="btnCriar" type="button">Primeiro acesso? Criar minha conta com e-mail e senha</button>
-    <p class="sub" style="font-size:13px;margin-top:14px">Ao entrar, você concorda com a <a href="/privacidade/">Política de Privacidade e Termos de Uso</a>. Seus dados ficam visíveis só para você e para a KEG Melo.</p>
+    <p class="sub" style="font-size:13px;margin-top:14px">Seus dados ficam visíveis só para você e para a KEG Melo.</p>
     <div class="msg" id="loginMsg" role="alert"></div>
   </section>
 
@@ -235,12 +239,24 @@ function renderPainel(cliente, imoveis, pagamentos, documentos){
   const auth = getAuth(app);
   const db = getFirestore(app);
 
+  const ACEITE_VERSAO = "17/12/2026";
+  function aceiteOk(){
+    if ($("#aceite").checked){
+      sessionStorage.setItem("kegAceite", JSON.stringify({ versao: ACEITE_VERSAO, em: new Date().toISOString() }));
+      return true;
+    }
+    loginMsg("Marque a caixinha de aceite da Política de Privacidade e dos Termos para entrar.");
+    $("#aceite").focus();
+    return false;
+  }
   $("#btnGoogle").addEventListener("click", async () => {
+    if (!aceiteOk()) return;
     try { await signInWithPopup(auth, new GoogleAuthProvider()); }
     catch(e){ loginMsg(erroAuth(e)); }
   });
   $("#formLogin").addEventListener("submit", async ev => {
     ev.preventDefault();
+    if (!aceiteOk()) return;
     $("#btnEntrar").disabled = true;
     try { await signInWithEmailAndPassword(auth, $("#email").value.trim(), $("#senha").value); }
     catch(e){ loginMsg(erroAuth(e)); }
@@ -255,6 +271,7 @@ function renderPainel(cliente, imoveis, pagamentos, documentos){
     } catch(e){ loginMsg(erroAuth(e)); }
   });
   $("#btnCriar").addEventListener("click", async () => {
+    if (!aceiteOk()) return;
     const email = $("#email").value.trim(), senha = $("#senha").value;
     if (!email || senha.length < 6){ loginMsg("Preencha e-mail e uma senha de pelo menos 6 caracteres para criar sua conta."); return; }
     try {
@@ -297,11 +314,22 @@ function renderPainel(cliente, imoveis, pagamentos, documentos){
       const convite = email ? await getDoc(doc(db, "convites", email)) : null;
       if (!convite || !convite.exists() || convite.data().ativo === false) return null;
       const c = convite.data();
-      await setDoc(refCliente, { email, nome: c.nome || user.displayName || "", tipo: c.tipo, ativo: true, criadoEm: new Date().toISOString() });
+      let aceite = null;
+      try { aceite = JSON.parse(sessionStorage.getItem("kegAceite") || "null"); } catch(e){}
+      await setDoc(refCliente, { email, nome: c.nome || user.displayName || "", tipo: c.tipo, ativo: true, criadoEm: new Date().toISOString(),
+        aceiteVersao: aceite?.versao || ACEITE_VERSAO, aceiteEm: aceite?.em || new Date().toISOString() });
       snap = await getDoc(refCliente);
     }
     const cliente = snap.data();
     if (cliente.ativo === false) return null;
+    // Registro do aceite desta entrada (coleção aceites). Se as
+    // regras ainda não permitirem, não bloqueia o login.
+    try {
+      let aceite = null;
+      try { aceite = JSON.parse(sessionStorage.getItem("kegAceite") || "null"); } catch(e){}
+      if (aceite) await setDoc(doc(db, "aceites", user.uid),
+        { email: (user.email || "").toLowerCase(), versao: aceite.versao, em: aceite.em }, { merge: true });
+    } catch(e){ /* registro pendente de regra; login segue */ }
     const [imSnap, pgSnap, dcSnap] = await Promise.all([
       getDocs(query(collection(db, "imoveis"), where("uids", "array-contains", user.uid))),
       getDocs(query(collection(db, "pagamentos"), where("uid", "==", user.uid))),
